@@ -7,11 +7,14 @@
 
 ## Download a release
 
-1. Grab `ShuttleX-<version>-arm64.zip` from the [Releases](https://github.com/DasDuo/ShuttleX/releases) page.
-2. Unzip it and move `ShuttleX.app` to `/Applications`.
-3. Approve it on first launch (see Gatekeeper below).
+From the [Releases](https://github.com/DasDuo/ShuttleX/releases) page, pick one:
 
-Because the app is only ad-hoc signed (not notarized), Gatekeeper blocks the first launch when the file came from the internet/AirDrop. Two ways to approve it:
+- **`ShuttleX-<version>-arm64.dmg`** — open it and drag **ShuttleX** onto the **Applications** shortcut (easiest).
+- **`ShuttleX-<version>-arm64.zip`** — unzip it and move `ShuttleX.app` to `/Applications`.
+
+Then approve it on first launch (see Gatekeeper below).
+
+Because the app is only ad-hoc signed (not notarized), Gatekeeper blocks the first launch when the file came from the internet/AirDrop — this applies to **both** the `.dmg` and the `.zip`. Two ways to approve it:
 
 - **Terminal:** `xattr -dr com.apple.quarantine /Applications/ShuttleX.app`
 - **System Settings:** launch once, dismiss the warning, then *System Settings → Privacy & Security → "Open Anyway"*. (Since macOS 15, right-click → Open is no longer enough.)
@@ -29,7 +32,7 @@ open build/ShuttleX.app
 
 Requirements: Xcode (or the Command Line Tools) with Swift 5.9+. Locally built apps have no quarantine, so they start without the Gatekeeper step.
 
-Run the test suite with `swift test`.
+`./build.sh` also produces `ShuttleX-<version>-arm64.zip`; run `./make-dmg.sh` afterwards to package a drag-to-install `ShuttleX-<version>-arm64.dmg`. Run the test suite with `swift test`.
 
 ## Launch at login
 

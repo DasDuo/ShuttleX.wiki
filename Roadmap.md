@@ -22,3 +22,4 @@ Ideas and deferred work. Nothing here is committed to a timeline.
 - Command-injection hardening (shell-quoting + import validation)
 - Backup history & configurable JSON path
 - English UI, tests, CI
+- DMG download (drag-to-install), built and attached to releases automatically
