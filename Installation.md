@@ -37,3 +37,7 @@ Requirements: Xcode (or the Command Line Tools) with Swift 5.9+. Locally built a
 ## Launch at login
 
 Settings → General → "Launch at login". For this to work reliably, run the app from `/Applications`.
+
+## Staying up to date
+
+ShuttleX does not phone home by default. Turn on **Settings → General → "Check for updates on launch"** to have it query the public GitHub Releases API at most once a day (no account, no tracking) and show an "Update available" hint in the menu that links to the download. It never installs anything automatically — you download the new `.dmg`/`.zip` yourself.

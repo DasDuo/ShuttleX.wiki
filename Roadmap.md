@@ -26,3 +26,4 @@ Ideas and deferred work. Nothing here is committed to a timeline.
 - English UI, tests, CI
 - DMG download (drag-to-install), built and attached to releases automatically
 - CLI-terminal launch failures now surface in the UI; duplicate group names merged on load
+- Optional update check (off by default) + curated release notes from the changelog
