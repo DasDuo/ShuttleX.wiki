@@ -5,6 +5,14 @@
 - Apple Silicon Mac (arm64) — this is **not** a universal app
 - macOS 14 or newer
 
+## Homebrew
+
+```sh
+brew install --cask dasduo/tap/shuttlex
+```
+
+Update later with `brew upgrade --cask shuttlex`. After installing, approve it once (see Gatekeeper below) — Homebrew installs the app but doesn't bypass Gatekeeper for an un-notarized app.
+
 ## Download a release
 
 From the [Releases](https://github.com/DasDuo/ShuttleX/releases) page, pick one:
