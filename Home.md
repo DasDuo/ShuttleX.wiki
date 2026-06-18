@@ -19,7 +19,7 @@ ShuttleX lives in the menu bar and opens SSH connections in your terminal of cho
 
 ## At a glance
 
-- Menu-bar dropdown with search and collapsible groups
+- Menu-bar dropdown with search, keyboard navigation (↑/↓ + Enter), collapsible groups and favorites
 - Source: `~/.ssh/config` (incl. `Include`) or a JSON file at a configurable path
 - Add / edit / delete servers in-app, or import them from a spreadsheet
 - Choose terminal: Terminal, iTerm2, Ghostty, Warp, Alacritty, kitty, WezTerm
