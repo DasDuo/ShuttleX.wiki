@@ -1,5 +1,7 @@
 # ShuttleX
 
+> 💬 **Help shape ShuttleX** — vote on what to build next in the [feature poll](https://github.com/DasDuo/ShuttleX/discussions/1).
+
 A modern SSH launcher for the macOS menu bar — pure **arm64** (Apple Silicon), built with SwiftUI. Inspired by the original [SSHMenu](https://sshmenu.sourceforge.net) and by [Shuttle](https://github.com/fitztrev/shuttle).
 
 ShuttleX lives in the menu bar and opens SSH connections in your terminal of choice with a single click. Hosts come from `~/.ssh/config` or a JSON file, can be grouped, searched, imported from spreadsheets, and managed in-app.
