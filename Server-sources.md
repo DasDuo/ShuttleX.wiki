@@ -27,6 +27,7 @@ The last 3 versions are kept automatically — see [Backups](Backups).
       "hosts": [
         { "name": "Web server", "user": "root", "host": "web1.example.com" },
         { "name": "Database", "user": "admin", "host": "db.example.com", "port": 2222 },
+        { "name": "Database · htop", "user": "admin", "host": "db.example.com", "remoteCommand": "htop" },
         { "name": "Via jump host", "command": "ssh -J jump.example.com root@10.0.0.5" }
       ]
     }
@@ -38,5 +39,6 @@ The last 3 versions are kept automatically — see [Backups](Backups).
 ```
 
 - `host` / `user` / `port` are assembled into `ssh user@host -p port` (the target is shell-quoted).
+- `remoteCommand` runs a command on the server, built on top of `host`/`user`/`port`, with a TTY: `ssh -t user@host <remoteCommand>` — e.g. `htop` or `tail -f /var/log/syslog`.
 - `command` runs verbatim — use it for jump hosts, tunnels, mosh, etc. It overrides `host`/`user`/`port`.
 - Top-level `hosts` (outside any group) appear under a group called "Servers".
