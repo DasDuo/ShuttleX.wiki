@@ -4,7 +4,8 @@ Ideas and deferred work. Nothing here is committed to a timeline.
 
 ## Backlog
 
-- **Per-host / per-stage terminal profiles** — an optional terminal profile per entry (or derived from the Stage), e.g. a red background for `Prod` servers as a safety cue. Inspired by SSHMenu's per-connection profiles.
+- **Terminal profiles + connect warning (optional, default off)** — an optional `profile` per entry = the name of a profile you create in your terminal (e.g. "Red" with a red background for `Prod`), launched via that profile. Robust for iTerm2 and Terminal.app; CLI terminals have inconsistent profile support (best-effort). Plus an optional "confirm before connecting" prompt for sensitive hosts (terminal-agnostic). Inspired by SSHMenu's per-connection profiles. Pairs with tags (tag → profile mapping for automatic "Prod = red").
+- **Server tags** — an optional `tags: [...]` per entry for a cross-cutting axis orthogonal to `Stage · Cluster` (e.g. dns, adblock, api, vault, playground). Additive / non-breaking. Start light: make tags searchable (like group names are today) and show small badges; only add tag filter chips / "group by tag" if the light version proves insufficient. Keep the dropdown simple.
 - **Off-main-thread I/O** — move JSON/XLSX work off the main thread. Deferred: current files are tiny (KB), so it would be premature optimization.
 - **XLSX worksheet selection** — let the import pick a sheet in multi-sheet workbooks. Currently the first worksheet is used.
 - **Merge top-level (ungrouped) hosts** — finer merge behavior for ungrouped entries. Edge case.
