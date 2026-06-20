@@ -1,6 +1,6 @@
 # Server sources
 
-ShuttleX reads hosts from one of two sources, switchable in Settings → Server source.
+ShuttleX reads hosts from one of three sources, switchable in Settings → Server source.
 
 ## `~/.ssh/config`
 
@@ -53,3 +53,18 @@ This is a lightweight setup, **not** built-in cloud sync — keep these caveats 
 - **Edit on one Mac at a time.** ShuttleX doesn't merge concurrent edits; if two Macs change the file at once, your cloud service may create a "conflicted copy" that ShuttleX won't reconcile.
 - **The version backups sync too.** The `servers.backup-…json` files (see [Backups](Backups)) are written next to your JSON, so they also appear in the synced folder.
 - **With iCloud Drive, keep the file downloaded** (avoid "Optimize Mac Storage" evicting it). If iCloud leaves a not-yet-downloaded placeholder, ShuttleX sees the path as missing and starts a fresh sample file instead.
+
+## Remote URL (team source)
+
+_Available in the 1.11.0 beta._
+
+Point ShuttleX at an `https://` URL that serves the same [JSON format](#json-format) (Settings → Server source → **Remote URL**). The list is **read-only** — a shared "single source of truth" your whole team can load from one place. It's fetched in the background and cached locally, so the menu keeps working offline; **Reload** (or reopening the menu) refreshes it.
+
+**Security model — inventory only.** A remote source provides groups, names, host and port. Any `command` / `remoteCommand` in the file is **ignored**, so a compromised or malicious URL can't inject shell commands — at worst it points you at a different hostname, which still needs your own credentials and SSH host-key trust. HTTPS is required.
+
+**Your personal, local overrides.** The shared list carries no user, and your favorites are personal — so each teammate keeps their own, stored locally on your Mac and kept across reloads:
+
+- **Login user** — set a global **Default user** (Settings → Server source), and override it per server under **Edit servers…**.
+- **Favorites** — pin servers with the star in the menu, or the **Favorite** toggle under **Edit servers…**.
+
+Both are keyed by host:port, so they survive a remote reload and even renames in the shared list. An [example inventory file](https://github.com/DasDuo/ShuttleX/blob/beta/examples/servers-remote.json) shows the expected shape.
