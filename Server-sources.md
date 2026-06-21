@@ -56,8 +56,6 @@ This is a lightweight setup, **not** built-in cloud sync — keep these caveats 
 
 ## Remote URL (team source)
 
-_Available in the 1.11.0 beta._
-
 Point ShuttleX at an `https://` URL that serves the same [JSON format](#json-format) (Settings → Server source → **Remote URL**). The list is **read-only** — a shared "single source of truth" your whole team can load from one place. It's fetched in the background and cached locally, so the menu keeps working offline; **Reload** (or reopening the menu) refreshes it.
 
 **Security model — inventory only.** A remote source provides groups, names, host and port. Any `command` / `remoteCommand` in the file is **ignored**, so a compromised or malicious URL can't inject shell commands — at worst it points you at a different hostname, which still needs your own credentials and SSH host-key trust. HTTPS is required.
@@ -67,4 +65,4 @@ Point ShuttleX at an `https://` URL that serves the same [JSON format](#json-for
 - **Login user** — set a global **Default user** (Settings → Server source), and override it per server under **Edit servers…**.
 - **Favorites** — pin servers with the star in the menu, or the **Favorite** toggle under **Edit servers…**.
 
-Both are keyed by host:port, so they survive a remote reload and even renames in the shared list. An [example inventory file](https://github.com/DasDuo/ShuttleX/blob/beta/examples/servers-remote.json) shows the expected shape.
+Both are keyed by host:port, so they survive a remote reload and even renames in the shared list. An [example inventory file](https://github.com/DasDuo/ShuttleX/blob/main/examples/servers-remote.json) shows the expected shape.
