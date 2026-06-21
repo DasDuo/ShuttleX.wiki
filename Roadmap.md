@@ -14,7 +14,6 @@ Ideas and deferred work. Nothing here is committed to a timeline.
 ## Known limitation
 
 - **Signing & notarization** — would let the app run on other Macs without the Gatekeeper approval step, but requires a paid Apple Developer account ($99/year). Until then, see [Installation](Installation) for the one-time approval.
-- **Menu popover dismissal** — SwiftUI exposes no API to close a `MenuBarExtra` window, so ShuttleX matches it by its internal window class name. If a future macOS renames that class, the popover just won't auto-close (cosmetic).
 
 ## Done (recent)
 
