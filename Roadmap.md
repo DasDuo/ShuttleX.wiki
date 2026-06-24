@@ -4,7 +4,7 @@ Ideas and deferred work. Nothing here is committed to a timeline.
 
 ## Backlog
 
-- **Confirm before connecting (optional, default off)** — an optional "are you sure?" prompt before opening sensitive hosts (e.g. anything tagged `prod`). Terminal-agnostic. (The related "terminal profiles" idea was dropped: launching with a named profile can't be applied reliably across terminals — iTerm2 with a custom prefs folder in particular — so it's out of scope.)
+- **Confirm before connecting (optional, default off)** — an optional "are you sure?" prompt before opening sensitive hosts (e.g. anything tagged `prod`). Terminal-agnostic.
 - **Off-main-thread I/O** — move JSON/XLSX work off the main thread. Deferred: current files are tiny (KB), so it would be premature optimization.
 - **XLSX worksheet selection** — let the import pick a sheet in multi-sheet workbooks. Currently the first worksheet is used.
 - **Merge top-level (ungrouped) hosts** — finer merge behavior for ungrouped entries. Edge case.
@@ -13,6 +13,10 @@ Ideas and deferred work. Nothing here is committed to a timeline.
 ## Known limitation
 
 - **Signing & notarization** — would let the app run on other Macs without the Gatekeeper approval step, but requires a paid Apple Developer account ($99/year). Until then, see [Installation](Installation) for the one-time approval.
+
+## Considered but dropped
+
+- **Terminal profiles per server** — launching a connection with a named terminal profile (e.g. a red "Prod" window). **Dropped on purpose.** ShuttleX supports seven terminals (Terminal.app, iTerm2, Ghostty, Warp, Alacritty, kitty, WezTerm), and only the two AppleScript-driven ones (Terminal.app, iTerm2) have a named-profile concept at all — the CLI terminals don't. Even on those two it isn't reliable: the **profile has to already exist** (we can only reference, not create it), it can't be enumerated dependably (iTerm2 with a custom prefs folder hides its profiles from the standard domain), and applying it via AppleScript behaves inconsistently. That's a lot of per-terminal special-casing for a result that silently does nothing in the common case — not worth it. If you want per-environment colors today, set a colored profile as the default in your terminal, or use the [tags](Server-sources) feature to spot `prod` at a glance.
 
 ## Done (recent)
 
