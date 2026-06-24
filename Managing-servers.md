@@ -24,6 +24,7 @@ Entries with the **same name** (e.g. two "AdGuard" with different IPs) are kept 
 | Remote command | Optional. Runs on the server with a TTY: `ssh -t user@host <command>` — e.g. `htop`, `tail -f /var/log/syslog`. Empty = interactive shell. |
 | Raw custom command | Toggle. Runs verbatim and ignores user/host/port — e.g. `ssh -J jump root@10.0.0.5`. |
 | Favorite | Toggle. Pins the entry to the **★ Favorites** section at the top of the menu. |
+| Tags | Optional, comma-separated. Only shown when tags are enabled (Settings → General). Appear as badges in the menu and are searchable. |
 
 ## Favorites
 
@@ -33,6 +34,10 @@ Pin the servers you use most to a **★ Favorites** section at the very top of t
 - The section is **expanded by default** when it has ≤ 5 entries, and is **always collapsible**.
 - A favorite also still appears in its normal group — pinning is a shortcut, not a move.
 - Favorites are stored as `favorite: true` on the JSON entry (only written when set). This works with the JSON source (ShuttleX can't write `~/.ssh/config`).
+
+## Tags (optional)
+
+Tags are **off by default**. Enable them in **Settings → General → "Enable server tags"**; an optional comma-separated **Tags** field then appears per server. Tags show as small badges in the menu and are matched by search. Turning the feature off hides them everywhere again **without** removing them from the JSON (`tags: [...]`, written only when set). A remote source may also carry tags — they're plain strings, never executed.
 
 ## Running a command on a server
 
@@ -46,6 +51,6 @@ For something the connection fields can't express (jump hosts, tunnels), flip on
 
 ## Safety
 
-Host, IP and user are validated: values containing whitespace or shell metacharacters are rejected with an inline message. On top of that, every connection target is shell-quoted when the `ssh` command is built, so server data can't inject shell commands. See also [Table import → Safety](Table-import).
+Host, IP and user are validated: values containing whitespace or shell metacharacters are rejected with an inline message (IPv6 in bracket notation like `[2001:db8::1]` is allowed). On top of that, every connection target is shell-quoted when the `ssh` command is built, so server data can't inject shell commands. See also [Table import → Safety](Table-import).
 
 Every change writes the JSON file and snapshots the previous version — see [Backups](Backups).
