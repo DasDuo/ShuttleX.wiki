@@ -4,7 +4,7 @@ Ideas and deferred work. Nothing here is committed to a timeline.
 
 ## Backlog
 
-- **Terminal profiles + connect warning (optional, default off)** — an optional `profile` per entry = the name of a profile you create in your terminal (e.g. "Red" with a red background for `Prod`), launched via that profile. Robust for iTerm2 and Terminal.app; CLI terminals have inconsistent profile support (best-effort). Plus an optional "confirm before connecting" prompt for sensitive hosts (terminal-agnostic). Inspired by SSHMenu's per-connection profiles. Pairs with tags (tag → profile mapping for automatic "Prod = red").
+- **Confirm before connecting (optional, default off)** — an optional "are you sure?" prompt before opening sensitive hosts (e.g. anything tagged `prod`). Terminal-agnostic. (The related "terminal profiles" idea was dropped: launching with a named profile can't be applied reliably across terminals — iTerm2 with a custom prefs folder in particular — so it's out of scope.)
 - **Off-main-thread I/O** — move JSON/XLSX work off the main thread. Deferred: current files are tiny (KB), so it would be premature optimization.
 - **XLSX worksheet selection** — let the import pick a sheet in multi-sheet workbooks. Currently the first worksheet is used.
 - **Merge top-level (ungrouped) hosts** — finer merge behavior for ungrouped entries. Edge case.
