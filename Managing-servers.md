@@ -35,6 +35,10 @@ Pin the servers you use most to a **★ Favorites** section at the very top of t
 - A favorite also still appears in its normal group — pinning is a shortcut, not a move.
 - Favorites are stored as `favorite: true` on the JSON entry (only written when set). This works with the JSON source (ShuttleX can't write `~/.ssh/config`).
 
+## Copy the SSH command
+
+**Right-click** any server in the menu and choose **"Copy SSH command"** to put its built `ssh …` command on the clipboard — for sharing in chat, pasting into another terminal, or dropping into a ticket. Works for every source; the command is shell-quoted, so it's safe to paste as-is.
+
 ## Tags (optional)
 
 Tags are **off by default**. Enable them in **Settings → General → "Enable server tags"**; an optional comma-separated **Tags** field then appears per server. Tags show as small badges in the menu and are matched by search. Turning the feature off hides them everywhere again **without** removing them from the JSON (`tags: [...]`, written only when set). A remote source may also carry tags — they're plain strings, never executed.
