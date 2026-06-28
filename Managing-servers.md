@@ -6,6 +6,7 @@ When the JSON source is active, Settings → **"Add / edit servers…"** opens a
 
 - **Add** a server with a form: Name, Group, User, Host or IP, Port, and an optional remote command.
 - **Edit** any entry — including renaming it or moving it to another group.
+- **Duplicate** an entry (the icon next to Edit): inserts a copy right below with `-copy` appended to the name and everything else carried over — handy for variants of the same host (e.g. shell vs. a remote command, or a different user/port).
 - **Reorder** entries within a group by dragging them (use the ≡ handle / drag the row).
 - **Favorite** an entry to pin it to a **★ Favorites** section at the top of the dropdown — hover the star on a menu row, or use the **Favorite** toggle in the editor.
 - **Delete** entries; a group with no entries left is removed automatically.
