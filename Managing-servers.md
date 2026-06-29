@@ -54,6 +54,26 @@ To pin a one-click action (monitor, restart, log tail), fill in **Remote command
 
 For something the connection fields can't express (jump hosts, tunnels), flip on **Raw custom command** and write the whole line yourself.
 
+## Tunnels (SSH port forwarding)
+
+There's no dedicated tunnel UI, but you don't need one: a tunnel is just an `ssh` command, so add it as a **Raw custom command** entry and ShuttleX launches it in your terminal like any other connection. Examples:
+
+```sh
+# Local forward — reach a remote service on a local port
+ssh -N -L 127.0.0.1:<local>:<remoteHost>:<remotePort> <host>
+
+# Reverse forward — expose a local service on the remote
+ssh -N -R <remotePort>:127.0.0.1:<local> <host>
+
+# Dynamic / SOCKS proxy
+ssh -N -D 127.0.0.1:<local> <host>
+```
+
+Notes:
+- `-N` opens the tunnel without a shell and **holds the terminal** in the foreground — that window *is* the tunnel. Close it (or Ctrl-C) to drop the tunnel.
+- Want it in the background instead? Add `-f` (e.g. `ssh -fN -L …`). It then detaches; stop it later with `pkill -f "<part of the command>"`.
+- Give the entry a clear name like `Tunnel · DB 5432` so it's obvious in the menu (and tag it, e.g. `tunnel`, if you've enabled tags).
+
 ## Safety
 
 Host, IP and user are validated: values containing whitespace or shell metacharacters are rejected with an inline message (IPv6 in bracket notation like `[2001:db8::1]` is allowed). On top of that, every connection target is shell-quoted when the `ssh` command is built, so server data can't inject shell commands. See also [Table import → Safety](Table-import).
