@@ -1,9 +1,10 @@
-# Roadmap / Backlog
+# Ideas
 
-Ideas and deferred work. Nothing here is committed to a timeline.
+A holding pen for ideas and deferred thoughts — **not** a roadmap and **not** a commitment. Nothing here is promised or scheduled, and most of it may never ship. Things only move out of "Ideas" when a real, felt need shows up (ideally from actually using ShuttleX).
 
-## Backlog
+## Ideas
 
+- **Suggest favoriting a frequently-used host** — instead of a passive "recent" list (deliberately not built), proactively nudge: "you've connected to *X* N times in the last Y — add it to favorites?". More in the spirit of the app than a recents list (it reinforces the curated **★ Favorites** rather than adding a parallel history). Cost to weigh: needs a **local per-host connection log** (counts + timestamps) — new persistent state and a small privacy surface (a record of your access patterns) — plus careful, non-nagging suggestion UI and threshold tuning, all to save a single star-click on a host you already see. Build only if the friction is actually felt in daily use, not on spec.
 - **Confirm before connecting (optional, default off)** — an optional "are you sure?" prompt before opening sensitive hosts (e.g. anything tagged `prod`). Terminal-agnostic.
 - **Off-main-thread I/O** — move JSON/XLSX work off the main thread. Deferred: current files are tiny (KB), so it would be premature optimization.
 - **XLSX worksheet selection** — let the import pick a sheet in multi-sheet workbooks. Currently the first worksheet is used.

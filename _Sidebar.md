@@ -8,4 +8,4 @@
 - [Terminals & launch modes](Terminals-and-launch-modes)
 - [Backups](Backups)
 - [Troubleshooting](Troubleshooting)
-- [Roadmap](Roadmap)
+- [Ideas](Ideas)

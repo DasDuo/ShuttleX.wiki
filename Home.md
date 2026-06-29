@@ -15,7 +15,7 @@ ShuttleX lives in the menu bar and opens SSH connections in your terminal of cho
 - **[Terminals & launch modes](Terminals-and-launch-modes)** — terminal choice, window/tab/split
 - **[Backups](Backups)** — automatic version history
 - **[Troubleshooting](Troubleshooting)** — permissions, Gatekeeper, icon cache
-- **[Roadmap](Roadmap)** — backlog and ideas
+- **[Ideas](Ideas)** — a holding pen for ideas (no commitment)
 
 ## At a glance
 
