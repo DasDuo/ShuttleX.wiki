@@ -2,6 +2,8 @@
 
 - [Home](Home)
 - [Installation](Installation)
+- [The menu & hotkey](Menu-and-hotkey)
+- [Settings](Settings)
 - [Server sources](Server-sources)
 - [Managing servers](Managing-servers)
 - [Table import](Table-import)

@@ -9,7 +9,9 @@ ShuttleX lives in the menu bar and opens SSH connections in your terminal of cho
 ## Documentation
 
 - **[Installation](Installation)** — download, Gatekeeper, building from source
-- **[Server sources](Server-sources)** — `~/.ssh/config` vs JSON, custom path, JSON format
+- **[The menu & the global hotkey](Menu-and-hotkey)** — opening, search, keyboard, favorites, copy command
+- **[Settings](Settings)** — every setting in one place
+- **[Server sources](Server-sources)** — `~/.ssh/config` vs JSON vs remote URL, custom path, JSON format
 - **[Managing servers](Managing-servers)** — the in-app add/edit/delete editor
 - **[Table import](Table-import)** — CSV / Excel / Google Sheets → JSON
 - **[Terminals & launch modes](Terminals-and-launch-modes)** — terminal choice, window/tab/split
@@ -19,10 +21,10 @@ ShuttleX lives in the menu bar and opens SSH connections in your terminal of cho
 
 ## At a glance
 
-- Menu-bar dropdown with search, keyboard navigation (↑/↓ + Enter), collapsible groups and favorites
-- Source: `~/.ssh/config` (incl. `Include`) or a JSON file at a configurable path
-- Add / edit / delete servers in-app, or import them from a spreadsheet
-- Choose terminal: Terminal, iTerm2, Ghostty, Warp, Alacritty, kitty, WezTerm
-- Open in a new window, tab, or split (where supported)
-- Automatic backups of the last 3 JSON versions
-- Connection targets are shell-quoted; unsafe imported rows are skipped
+- Open from the menu-bar icon (anchored dropdown) or a **global hotkey** (centered window) — search, keyboard nav (↑/↓ + Enter), collapsible groups, favorites
+- Source: `~/.ssh/config` (incl. `Include`), a JSON file at a configurable path, or a read-only **remote URL** (team "single source of truth")
+- Add / edit / **duplicate** / delete servers in-app, or import them from a spreadsheet
+- Run a **remote command**, a **raw custom command** (jump hosts, **tunnels**), optional **tags** and a **default SSH user**
+- **Right-click → copy the `ssh` command** for sharing or pasting elsewhere
+- Choose terminal (Terminal, iTerm2, Ghostty, Warp, Alacritty, kitty, WezTerm); open in a new window, tab, or split (where supported)
+- Automatic backups of the last 3 JSON versions; connection targets are shell-quoted, unsafe imported rows skipped
