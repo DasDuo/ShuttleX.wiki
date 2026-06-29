@@ -8,6 +8,15 @@ ShuttleX lives in the menu bar. You open its dropdown two ways and connect from 
 - **Global hotkey** — press your configured shortcut from anywhere to open ShuttleX as a **centered, Spotlight-style window**; press it again to close. It's **off by default** — set it in [Settings → General → "Global hotkey"](Settings#general). Clicking the icon and the hotkey open the *same* panel, just positioned differently.
 - **Right-click the menu-bar icon** for a small menu: Open, Settings…, Quit.
 
+## The top bar
+
+Across the top of the dropdown:
+
+- The **ShuttleX** title (with a **BETA** badge on prerelease builds).
+- A **source badge** showing the active server source — `~/.ssh/config`, `JSON file`, or `Remote URL`.
+- **Reload** (↻) — re-read the current source.
+- The **Settings** gear — opens [Settings](Settings) (same as ⌘,).
+
 ## Finding and connecting
 
 - The **search field is focused** the moment it opens — just start typing.
@@ -30,4 +39,6 @@ Along the bottom of the dropdown:
 
 - **Terminal** picker — switch the terminal app on the fly (only installed apps are listed).
 - **Open in** picker — new window / tab / split, where the terminal supports it (see [Terminals & launch modes](Terminals-and-launch-modes)).
-- **Reload**, the **Settings** gear, and **Quit**.
+- **Quit** — the power button on the right closes ShuttleX.
+
+(Reload and Settings live in [the top bar](#the-top-bar), not the footer.)
