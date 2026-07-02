@@ -12,6 +12,18 @@ A holding pen for ideas and deferred thoughts — **not** a roadmap and **not** 
 - **Merge top-level (ungrouped) hosts** — finer merge behavior for ungrouped entries. Edge case.
 - **Swift 6 language mode** — the package builds in Swift 5 mode (`swiftLanguageModes: [.v5]`) to avoid strict-concurrency churn. Migrating to `.v6` would surface potential data races at compile time, but needs a concurrency audit of the app state and AppKit statics.
 
+## Review findings (known, deliberately deferred)
+
+From a full code review (1.14.2). None of these hurt in practice today; they're logged so we can react quickly if a matching issue ever comes in.
+
+- **Esc after the hotkey leaves no app focused** — `hide()` only orders the panel out; ShuttleX stays the active app (no windows), so keystrokes go nowhere until you click. Fix: `NSApp.hide(nil)` in `hide()` (guarded so an open Settings window isn't hidden too). *Most user-visible of the bunch.*
+- **A favorited host highlights twice in keyboard nav** — the ★ Favorites row and the group row share one `SSHHost.id`, so selection lights both and `scrollTo` is ambiguous. Fix: render-scoped ids (`group + host.id`).
+- **Import preview builds 3× per render** — `previewFile` is computed; `groupCount`/`totalServers`/`previewGroups` each rebuild it on every body evaluation. Cache in `@State`, invalidate on `target` change. Only matters for very large sheets.
+- **AppleScript runs on the main thread** — Terminal.app's new-tab wait loop can beachball up to ~2 s. Move to a background queue (pattern exists via `onAsyncError`).
+- **Remote fetch has no size cap** — `URLSession.data` loads the whole response into RAM; a misconfigured URL could deliver hundreds of MB. A ~5 MB limit with a clear error would do.
+- **Remote user/favorite overrides are keyed by host:port only** — switching to a different remote URL inherits overrides for identical host:port entries. Usually the right call ("same machine"); could mis-hit across disjoint RFC1918 networks. Keying by URL would fix it at the cost of losing overrides on any URL change.
+- **Duplicating a copy yields `-copy-copy`** — cosmetic; a counter (`-copy 2`) would be nicer.
+
 ## Known limitation
 
 - **Signing & notarization** — would let the app run on other Macs without the Gatekeeper approval step, but requires a paid Apple Developer account ($99/year). Until then, see [Installation](Installation) for the one-time approval.
