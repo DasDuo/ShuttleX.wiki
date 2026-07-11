@@ -21,7 +21,7 @@ Across the top of the dropdown:
 
 - The **search field is focused** the moment it opens — just start typing.
 - Search matches the **server name, the host/target, and the group name** — and **tags**, if enabled. A query like `web` keeps the whole `Prod · web` group.
-- **Keyboard:** **↑ / ↓** move the selection (the list scrolls to follow), **Enter** connects the selected server, **Esc** closes. The search clears after you connect.
+- **Keyboard:** **↑ / ↓** move the selection through all servers right away — while browsing, only the group holding the selection is expanded (accordion), the others collapse. The list scrolls to follow. **Enter** connects the selected server; **Esc** closes and hands focus back to the app you came from. The search clears after you connect.
 - Or just click a row. The dropdown closes and the connection opens in your chosen terminal.
 
 ## Groups and favorites

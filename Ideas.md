@@ -16,7 +16,6 @@ A holding pen for ideas and deferred thoughts — **not** a roadmap and **not** 
 
 From a full code review (1.14.2). None of these hurt in practice today; they're logged so we can react quickly if a matching issue ever comes in.
 
-- **Esc after the hotkey leaves no app focused** — `hide()` only orders the panel out; ShuttleX stays the active app (no windows), so keystrokes go nowhere until you click. Fix: `NSApp.hide(nil)` in `hide()` (guarded so an open Settings window isn't hidden too). *Most user-visible of the bunch.*
 - **A favorited host highlights twice in keyboard nav** — the ★ Favorites row and the group row share one `SSHHost.id`, so selection lights both and `scrollTo` is ambiguous. Fix: render-scoped ids (`group + host.id`).
 - **Import preview builds 3× per render** — `previewFile` is computed; `groupCount`/`totalServers`/`previewGroups` each rebuild it on every body evaluation. Cache in `@State`, invalidate on `target` change. Only matters for very large sheets.
 - **AppleScript runs on the main thread** — Terminal.app's new-tab wait loop can beachball up to ~2 s. Move to a background queue (pattern exists via `onAsyncError`).
