@@ -32,6 +32,7 @@ Across the top of the dropdown:
 ## Per-row actions
 
 - **Right-click a server → "Copy SSH command"** copies the built `ssh …` line to the clipboard — for sharing in chat, pasting into another terminal, or a ticket. Works for every source.
+- **Right-click a group header → "Open all N — staggered"** opens every server in the group one after another, spaced by a configurable delay ([Settings → General](Settings#general), default 2 s). The spacing keeps SSH-agent prompts (e.g. Secretive touch approvals) sequential instead of a burst. ShuttleX can't detect when a session is fully established (ssh runs inside your terminal), so a fixed stagger is the honest approximation — with an agent like Secretive, pick a delay that gives you time to approve each prompt.
 
 ## The footer
 
