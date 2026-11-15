@@ -1,6 +1,8 @@
 # Managing servers
 
-When the JSON source is active, Settings → **"Add / edit servers…"** opens an editor to manage your connection list from a GUI — no hand-editing of JSON required.
+When the JSON or Remote source is active, the **pencil in the menu's top bar** opens an editor to manage your connection list from a GUI — no hand-editing of JSON required. Settings → **"Add / edit servers…"** opens the same editor.
+
+It runs in its own window (resizable, for long lists). Closing it returns you to the menu when that's where you opened it from.
 
 ## What you can do
 

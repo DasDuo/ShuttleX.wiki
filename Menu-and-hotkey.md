@@ -14,6 +14,8 @@ Across the top of the dropdown:
 
 - The **ShuttleX** title (with a **BETA** badge on prerelease builds).
 - A **source badge** showing the active server source — `~/.ssh/config`, `JSON file`, or `Remote URL`.
+- **Edit** (✏︎) — opens the [server editor](Managing-servers) in its own window. Only shown for the JSON and Remote sources; `~/.ssh/config` is read, never edited by ShuttleX.
+- **Edit** (pencil) — opens the [server editor](Managing-servers) in its own window. Shown for the JSON and Remote sources only; `~/.ssh/config` is read by ShuttleX, never edited.
 - **Reload** (↻) — re-read the current source.
 - The **Settings** gear — opens [Settings](Settings) (same as ⌘,).
 
