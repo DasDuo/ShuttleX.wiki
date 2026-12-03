@@ -43,9 +43,21 @@ Check the selected terminal in the dropdown footer or Settings. ShuttleX only li
 
 ShuttleX names the spot when it can: *"Can't read the servers file — `groups[0].hosts[1]` is missing the field `name`."* The path counts from zero, so `groups[0].hosts[1]` is the **second** server in the **first** group.
 
-A plain *"not valid JSON"* means the structure is broken rather than a single field — a missing bracket, quote or comma. Neither macOS JSON parser reports a line number for that, so the quickest fix is to open the file (Settings → **Show in Finder**) and paste it into any JSON validator, or to restore the [last backup](Backups) and redo the change in **Add / edit servers…**, which always writes valid JSON.
+*"not valid JSON"* means the structure is broken rather than a single field, and the message names the spot where the parser gave up — *"unexpected character '"' in object around line 1, column 23"*. That position is where the error was **noticed**, which is often just after the real mistake (a missing comma on the line before, say). If it still won't come together, restore the [last backup](Backups) and redo the change in **Add / edit servers…**, which always writes valid JSON.
 
 Trailing commas are fine, incidentally — `{"a": 1,}` parses without complaint.
+
+## A server is missing from the menu
+
+ShuttleX refuses entries it can't turn into a safe `ssh` command, rather than running something it can't vouch for. An entry is dropped when its **host** or **user** contains whitespace, a shell metacharacter or a control character, starts with `-` (which `ssh` would read as an option), or is empty — or when its **port** is outside 1–65535. The same rule applies to `~/.ssh/config` aliases.
+
+The count shows up in the log:
+
+```sh
+log stream --predicate 'subsystem == "com.marek.ShuttleX"'
+```
+
+Editing the entry in **Add / edit servers…** will tell you which field it objects to.
 
 ## Reporting a bug: collecting a log
 
