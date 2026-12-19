@@ -15,6 +15,7 @@ ShuttleX lives in the menu bar and opens SSH connections in your terminal of cho
 - **[Managing servers](Managing-servers)** — the in-app add/edit/delete editor
 - **[Table import](Table-import)** — CSV / Excel / Google Sheets → JSON
 - **[Terminals & launch modes](Terminals-and-launch-modes)** — terminal choice, window/tab/split
+- **[SSH agents](SSH-agents)** — Secretive, 1Password, `ssh-agent`, and why "Open all" is staggered
 - **[Backups](Backups)** — automatic version history
 - **[Troubleshooting](Troubleshooting)** — permissions, Gatekeeper, icon cache
 - **[Ideas](Ideas)** — a holding pen for ideas (no commitment)

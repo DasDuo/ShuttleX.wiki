@@ -8,6 +8,7 @@
 - [Managing servers](Managing-servers)
 - [Table import](Table-import)
 - [Terminals & launch modes](Terminals-and-launch-modes)
+- [SSH agents](SSH-agents)
 - [Backups](Backups)
 - [Troubleshooting](Troubleshooting)
 - [Ideas](Ideas)
