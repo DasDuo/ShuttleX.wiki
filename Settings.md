@@ -25,7 +25,7 @@ Generate the JSON from a CSV / Excel / Google-Sheets export — see [Table impor
 - **Global hotkey** — record a shortcut that opens ShuttleX centered on screen from anywhere (off by default). See [The menu & the global hotkey](Menu-and-hotkey).
 - **Launch at login** — start ShuttleX automatically. For this to work reliably, run it from `/Applications` (see [Installation](Installation)).
 - **Compact list** — dense menu rows: server name only, no icon, no detail line, tighter spacing (off by default).
-- **Open-all stagger** — the delay (1–10 s) between connections when you right-click a group header and open all its servers. See [The menu & the global hotkey](Menu-and-hotkey#per-row-actions).
+- **Open-all stagger** — the delay (1–10 s) between connections when you right-click a group header and open all its servers. See [The menu & the global hotkey](Menu-and-hotkey#per-row-actions). The delay is fixed rather than detected automatically — [Ideas](Ideas#considered-but-dropped) explains why, and why 2 s is a reasonable default.
 - **Enable server tags** — adds an optional Tags field per server and small tag badges in the menu, and makes tags searchable (off by default). See [Managing servers → Tags](Managing-servers#tags-optional).
 - **Check for updates on launch** — off by default. When on, ShuttleX checks the public GitHub Releases API at most once a day and shows a hint in the menu. No account, no tracking; it never auto-installs.
 - **Version** — the running version (e.g. `1.14.0`).
