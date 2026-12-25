@@ -19,6 +19,7 @@ ShuttleX lives in the menu bar and opens SSH connections in your terminal of cho
 - **[Backups](Backups)** — automatic version history
 - **[Troubleshooting](Troubleshooting)** — permissions, Gatekeeper, icon cache
 - **[Ideas](Ideas)** — a holding pen for ideas (no commitment)
+- **[Concept](https://github.com/DasDuo/ShuttleX/blob/main/docs/CONCEPT.md)** — the design thinking: scope, architecture, security model, why features were accepted or dropped
 
 ## At a glance
 
